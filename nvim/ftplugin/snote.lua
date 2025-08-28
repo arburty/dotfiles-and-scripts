@@ -135,7 +135,9 @@ keymap(0, "n", "<leader>gg", '<Plug>(snote_toTop)<cmd>/^\\(┌\\|┏\\|┍\\|┎
 
 -- Could not for the life of me get this to work until I broke it up like this
 keymap(0, "n", "<Plug>(snote_findJira)", '<Plug>(snote_toTop)<cmd>/\\[Jira\\]<cr>', opts)
+keymap(0, "n", "<Plug>(snote_findJiraPrintable)", '<Plug>(snote_toTop)<cmd>/\\[Printable\\]<cr>', opts)
 keymap(0, "n", "<leader>oj", '<Plug>(snote_findJira)<cmd>norm gx`z<cr>', opts)
+keymap(0, "n", "<leader>op", '<Plug>(snote_findJiraPrintable)<cmd>norm gx`z<cr>', opts)
 
 keymap(0, "n", "<Plug>(snote_find_toDevelop)", '<Plug>(snote_toTop)<cmd>/\\[to_develop#.\\+\\]<cr>', opts)
 keymap(0, "n", "<leader>od", '<Plug>(snote_find_toDevelop)<cmd>norm gx`z<cr>', opts)

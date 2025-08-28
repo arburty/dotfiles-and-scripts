@@ -162,7 +162,7 @@ keymap("n", "<leader>sd", "<cmd>exe 'r!desc -l ' . expand('%:t:r')<cr>kddWi<cr><
 -- fixing dumb issue with <c-o> jumping back 2 spots
 --keymap("n", "<c-o>", "<c-o><c-i>", opts)
 
-keymap("n", "gx", "<cmd>sil! exe  '!msedge.exe ' . shellescape('<cWORD>')<cr>", opts)
+keymap("n", "gx", "<cmd>sil! exe  '!open ' . shellescape('<cWORD>')<cr>", opts)
 keymap("n", "gwJ", [[vip:join<cr>]], opts)
 
 keymap("n", "<localleader>z", [[:nnoremap <buffer> \z :]], opts)
@@ -181,3 +181,6 @@ keymap("v", "<leader>a", "<Plug>(EasyAlign)", opts)
 keymap("v", "ga", "<Plug>(LiveEasyAlign)", opts)
 
 keymap("n", "<leader>it", "<cmd>IlluminateToggle<cr>", opts)
+
+-- # Pred Review convert history copy/pasta
+keymap("n", "<leader>Pvh", "<cmd>0,$v/decrypt/d | g//s/^.*\\<\\(.\\+\\)\\>\\s*$/\\1/<cr><cmd>noh<cr>", opts)

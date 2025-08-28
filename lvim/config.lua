@@ -4,14 +4,22 @@
 -- Discord: https://discord.com/invite/Xb9B4Ny
 
 -- Hacky override while plugins fix deprecated tbl_add_reverse_lookup
-vim.tbl_add_reverse_lookup = function (tbl)
-  for k, v in pairs(tbl) do
-    tbl[v] = k
-  end
-end
+-- vim.tbl_add_reverse_lookup = function (tbl)
+--   for k, v in pairs(tbl) do
+--     tbl[v] = k
+--   end
+-- end
 
 lvim.plugins = {
+  -- Languages/LSP Servers
   "mfussenegger/nvim-jdtls",
+
+  {
+    "scalameta/nvim-metals",
+    config = function()
+      require("user.metals").config()
+    end,
+  },
 
   -- more git stuff
   "tpope/vim-fugitive",
@@ -72,10 +80,39 @@ lvim.autocommands = {
       end,
     },
   },
+  {
+    { "BufWritePre" },
+    {
+      pattern = "*.scala",
+      callback = function()
+        print("Running scalafmt")
+        vim.lsp.buf.format()
+      end,
+    },
+  },
 }
 
 
 vim.list_extend(lvim.lsp.automatic_configuration.skipped_servers, { "jdtls" })
+
+-- dap.configurations.scala = {
+--   {
+--     type = "scala",
+--     request = "launch",
+--     name = "Run or Test Target",
+--     metals = {
+--       runType = "runOrTestFile",
+--     },
+--   },
+--   {
+--     type = "scala",
+--     request = "launch",
+--     name = "Test Target",
+--     metals = {
+--       runType = "testTarget",
+--     },
+--   },
+-- }
 
 require("user.keymaps")
 require("user.options")

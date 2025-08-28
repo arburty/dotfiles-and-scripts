@@ -14,21 +14,32 @@ PROGRAMPATH="$0"
 [[ -f $HOME/bin/colorValues ]] && source $HOME/bin/colorValues
 
 STORYNOTES="$HOME/story_notes"
-STORY=${$(git mybr | sed -E 's/[-_][a-zA-Z][-_0-9a-zA-Z]+$//' 2>/dev/null):-NONE}
+STORY=${$(git mybr | sed -E 's/^(.+-[[:digit:]]{3,5})-(.*)$/\1/' 2>/dev/null):-NONE}
 NEWSTORIES=${@:-NONE}
 mystory="$STORYNOTES/$STORY"
 new_sprint_value=${$( sprint_values 2>/dev/null | tail -1 | awk '{split($1, a, "S"); print "S"a[2]+1}' ):-"S?"}
 ORIGINAL_WD=$(pwd)
 
+die() {
+  echo "$PROGRAM: $@" >&2 
+  exit 1
+}
+
+enter_workspace() {
+  [[ -d $STORYNOTES ]] || mkdir -p $STORYNOTES
+  cd $STORYNOTES || die "Unable to cd into $STORYNOTES"
+}
+
 printNewStory() {
 
-jira_url="https://invesco.atlassian.net/browse"
-project="~/apps/PROJECT"
-if [ $(echo $ORIGINAL_WD | grep viking) ] 
-then
-  jira_url="https://vikingtravel.atlassian.net/browse"
-  project="aem-api"
-fi
+jira_url="https://jira.charter.com/browse"
+printable_export_url="https://jira.charter.com/si/jira.issueviews:issue-html/$new_story/$new_story.html"
+project="~/apps/focus/PROJECT"
+# if [ $(echo $ORIGINAL_WD | grep viking) ] 
+# then
+#   jira_url="https://vikingtravel.atlassian.net/browse"
+#   project="aem-api"
+# fi
 
 cat << EOF >> "$file"
 $new_story
@@ -37,6 +48,8 @@ $project
 $new_sprint_value
 
 [Jira]($jira_url/$new_story)
+[$new_story]($jira_url/$new_story)
+[Printable]($printable_export_url)
 
 |> [X] Research
 |> [ ] PRs
@@ -45,6 +58,7 @@ $new_sprint_value
   |-> [ ] Code Review
   └-> [ ] merged
 |> [ ] Passed QA
+|> [ ] Documentation
 |> [X] Done
 
 
@@ -62,15 +76,10 @@ $new_sprint_value
 EOF
 }
 
-die() {
-  echo "$PROGRAM: $@" >&2 
-  exit 1
-}
-
 VEDITOR=${$(command -v nvim):-$(command -v vim)}
 [[ -z $VEDITOR ]] && die "Something went wrong, no editor selected"
 
-cd $STORYNOTES
+enter_workspace
 
 # Create and open new files if available.
 if [[ "$NEWSTORIES" != "NONE" ]]
@@ -102,7 +111,8 @@ then
 
   [[ -z "$files" ]] && files="$mystory/$STORY.md" && echo Creating file $files
 
-  xargs -d '\n' --arg-file=$tmpfile $VEDITOR -O --
+  $VEDITOR -O $(cat $tmpfile)
+  # xargs -d '\n' --arg-file=$tmpfile $VEDITOR -O --
 
   rm $tmpfile 2>/dev/null
 else
