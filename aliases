@@ -42,13 +42,13 @@ exp() {
 
 # Taken and modified from ./wsl_aliases
 # Made on Mac.
-jira() {
+jira_tkt() {
   if [ -z "$1" ]; then
-    open "https://vikingtravel.atlassian.net/jira/software/c/projects/CMS/boards/26?quickFilter=60"
+    open "https://jira.charter.com/secure/RapidBoard.jspa?rapidView=6650&projectKey=VDE_FOCUS&quickFilter=36819"
   else
     # local story=$(echo "$1" | sed -E -n 's/^[iI][uU][wW][eE]-/IUWE-/ ; s/^[cC][dD][nN]-/CDN-/ ;p')
-    local story="CMS-$1"
-    open "https://vikingtravel.atlassian.net/browse/$story"
+    local story="VDE_FOCUS-$1"
+    open "https://jira.charter.com/browse/$story"
   fi
 }
 
@@ -100,7 +100,7 @@ fi
 alias import_later='source $(which STASH_CONSTS)'
 
 # Vim related alias's {{{2
-VEDITOR='lvim'
+VEDITOR='nvim'
 alias v='$VEDITOR'
 alias lv='lvim'
 alias G='$VEDITOR +G'
@@ -112,7 +112,7 @@ alias va='$VEDITOR $HOME/.config/aliases'
 alias vt='$VEDITOR $HOME/todo.html'
 alias vq='$VEDITOR $HOME/.config/qutebrowser/config.py'
 alias v3='$VEDITOR $HOME/.config/i3/config'
-alias cs='$VEDITOR -c "let @*=@+|q"'
+# alias cs='$VEDITOR -c "let @*=@+|q"'
 alias vL='$VEDITOR $HOME/cloud_storage/Google_Drive/Links.txt'
 # function to open vim with Gitstatus open
 vst()  { $VEDITOR +'exe "norm ,gs" | exe "norm \<c-w>L\<c-w>h"' $@ }

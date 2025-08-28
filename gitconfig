@@ -1,8 +1,8 @@
 [user]
-	name = arburty
-	email = austin@burt.us.com
+	name = Austin Burt
+	email = austin.burt@charter.com
 [core]
-	editor = nvim
+	editor = lvim
 	autocrlf = input
 [alias]
 	# https://haacked.com/archive/2014/07/28/github-flow-aliases/
@@ -54,7 +54,7 @@
     # from haacked.com blog
     ec     = config --global -e
     up     = "!f() { git pull --rebase $@ && git submodule update --init --recursive; }; f"
-    cob    = checkout -b
+    cob    = "!f() { cur_br=$(git mybrnn); git checkout -b $1; [[ $cur_br == main ]] && semver_bump; }; f"
     cod    = checkout develop
     cm     = !git add -A && git commit -m
     save   = !git add -A && git commit -m 'SAVEPOINT'

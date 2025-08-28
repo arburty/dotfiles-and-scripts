@@ -13,10 +13,10 @@ esac
 
 unameNodeName="$(uname -n)"
 case "${unameNodeName}" in
-  pop-os*)          localmachine=pop-os ;;
-  Austins-MacBook*) localmachine=WorkMac ;;
-  *BURTAR*)          localmachine=WSL ;;
-  *)                localmachine="UNKNOWN:${unameNodeName}"
+  pop-os*)                        localmachine=pop-os ;;
+  Austins-MacBook*|CHTRMAC4CG4GF) localmachine=WorkMac ;;
+  *BURTAR*)                       localmachine=WSL ;;
+  *)                              localmachine="UNKNOWN:${unameNodeName}" ;;
 esac
 
 export machine
@@ -97,7 +97,12 @@ secondPrompt='black'
 
 case ${localmachine} in
   "pop-os")   secondPrompt='red' ;;
-  "WorkMac")  secondPrompt='yellow' ;;
+  "WorkMac")  
+    secondPrompt='yellow' 
+    [[ $(command -v jira) ]] \
+      && export JIRA_API_TOKEN="$(cat ~/.jira_token)" \
+      && export JIRA_AUTH_TYPE="bearer"
+    ;;
   "WSL")      secondPrompt='magenta' ;;
 esac
 POWERLEVEL9K_MULTILINE_LAST_PROMPT_PREFIX="%{%B%F{black}%K{${secondPrompt}}%} $user_symbol%{%b%f%k%F{${secondPrompt}}%} %{%f%}"
@@ -118,7 +123,7 @@ bindkey -M vicmd O edit-command-line
 # if not already set
 #[ -f $HOME/bin/printCustomPaths ] && PATH="$PATH"$(echo $PATH | $HOME/bin/printCustomPaths) || PATH="$PATH:$HOME/bin"
 [ -d $HOME/bin ] && PATH="$HOME/bin:$PATH"
-[ -d $HOME/.local/bin ] && PATH="$PATH:$HOME/.local/bin"
+[ -d $HOME/.local/bin ] && PATH="$PATH:$HOME/.local/bin" && echo "Added"
 
 # yarn wanted these. out here causin me problems.
 # using `npm install --global yarn` it went into ~/.nvm/versions/node/v17.2.0/bin/

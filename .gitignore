@@ -6,3 +6,5 @@ nvim/.netrwhist
 nvim/plugin/packer_compiled.lua
 qutebrowser/autoconfig.yml
 qutebrowser/dracula
+/lvim/lazy-lock.json
+/nvim/spell/en.utf-8.add.spl

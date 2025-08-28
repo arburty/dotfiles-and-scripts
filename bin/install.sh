@@ -175,6 +175,7 @@ add2Universal lynx
 add2Universal neovim nvim
 add2Universal pandoc
 add2Universal tree
+add2Universal ripgrep
 # }
 
 # Install the universal packages {
